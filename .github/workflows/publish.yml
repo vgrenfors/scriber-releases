@@ -1,0 +1,41 @@
+name: Publish signed installers
+on:
+  push:
+    branches: ['incoming-*']
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both installers before publishing
+        run: |
+          cat incoming/msi.part-* > Scriber.msi
+          cat incoming/pkg.part-* > Scriber.pkg
+          cp incoming/windows-x64.txt incoming/mac-arm64.txt .
+          node verify.mjs "${GITHUB_REF_NAME#incoming-}"
+      - name: Publish from the permanent branch and prune older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#incoming-}"
+          tag="v$version"
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')
+          if [[ -n "$previous" && "$(printf '%s\n' "$previous" "$tag" | sort -V | tail -1)" != "$tag" ]]; then exit 1; fi
+          gh release create "$tag" --target master --title "Scriber $version" --latest \
+            --notes "Windows x64 · Scriber.msi | Apple Silicon · Scriber.pkg. The text files contain signed update information." \
+            Scriber.msi Scriber.pkg windows-x64.txt mac-arm64.txt
+          gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName' |
+            grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -Vr | tail -n +3 |
+            while read -r old; do gh release delete "$old" --cleanup-tag --yes; done
+      - name: Remove the temporary transfer branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
