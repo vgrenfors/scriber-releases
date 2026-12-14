@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /releases/
+
+Sitemap: https://vgrenfors.github.io/scriber-releases/sitemap.xml

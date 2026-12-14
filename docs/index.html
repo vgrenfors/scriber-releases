@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scriber | Free local meeting transcription &amp; MCP for AI agents</title>
+  <meta name="description" content="Transcribe meetings and voice calls locally on Windows and Mac. Identify speakers and let Claude Desktop or Codex search your transcripts via MCP.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://vgrenfors.github.io/scriber-releases/">
+  <link rel="describedby" href="llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scriber">
+  <meta property="og:title" content="Scriber — Local meeting transcription for AI agents">
+  <meta property="og:description" content="Transcribe your microphone and app audio on your computer. Ask Claude Desktop or Codex who said what via Scriber’s free local MCP server.">
+  <meta property="og:url" content="https://vgrenfors.github.io/scriber-releases/">
+  <meta property="og:image" content="https://vgrenfors.github.io/scriber-releases/social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Scriber turns a conversation into local transcripts for Claude and Codex via MCP.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scriber — Local meeting transcription for AI agents">
+  <meta name="twitter:description" content="Transcribe your microphone and app audio on your computer. Ask Claude Desktop or Codex who said what via Scriber’s free local MCP server.">
+  <meta name="twitter:image" content="https://vgrenfors.github.io/scriber-releases/social.png">
+  <meta name="twitter:image:alt" content="Scriber turns a conversation into local transcripts for Claude and Codex via MCP.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vgrenfors.github.io/scriber-releases/#website",
+        "name": "Scriber",
+        "url": "https://vgrenfors.github.io/scriber-releases/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://vgrenfors.github.io/scriber-releases/#webpage",
+        "url": "https://vgrenfors.github.io/scriber-releases/",
+        "name": "Scriber | Free local meeting transcription & MCP for AI agents",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://vgrenfors.github.io/scriber-releases/#website" },
+        "mainEntity": { "@id": "https://vgrenfors.github.io/scriber-releases/#app" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://vgrenfors.github.io/scriber-releases/#app",
+        "name": "Scriber",
+        "url": "https://vgrenfors.github.io/scriber-releases/",
+        "image": "https://vgrenfors.github.io/scriber-releases/social.png",
+        "operatingSystem": ["Windows x64", "macOS 14+ on Apple Silicon (experimental)"],
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Meeting transcription",
+        "description": "Scriber transcribes meetings and calls on your computer, labels speakers and lets AI agents search your conversations through a local Model Context Protocol (MCP) server.",
+        "featureList": [
+          "Microphone and system audio capture without a meeting bot",
+          "Multilingual Whisper transcription that works offline after model setup",
+          "Speaker diarization and optional recognition across conversations",
+          "Searchable local transcripts with timestamps and text export",
+          "Local MCP access for Claude Desktop, Codex and other compatible clients"
+        ],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "name": "Scriber Free",
+          "price": 0,
+          "url": "https://vgrenfors.github.io/scriber-releases/#pricing"
+        },
+        "downloadUrl": [
+          "https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.msi",
+          "https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.pkg"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="downloads.js"></script>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=b0fad3f91f6256bf">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M5 15 17 3l4 4L9 19l-6 2zM14 6l4 4"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="Scriber home"><img src="mark.svg" width="46" height="46" alt="Scriber"></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#models">Models</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="button compact" href="#download">Download <svg aria-hidden="true"><use href="#down"/></svg></a>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="intro">
+      <h1 id="headline">Give your agents the<br> missing piece. Locally.</h1>
+      <p>Scriber turns audio from your microphone and apps into local transcripts. Give Claude or Codex that context through MCP.</p>
+      <a class="button" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download free</a>
+      <small>Windows x64 &nbsp;·&nbsp; Mac with Apple Silicon</small>
+    </div>
+
+    <div id="preview" aria-label="Example of a lunch meeting and a follow-up in Codex" role="region">
+      <article class="window transcript">
+        <h2 class="bar"><img src="mark.svg" alt="Scriber" width="30" height="30"> Lunch meeting</h2>
+        <div class="chat">
+          <div class="turn">
+            <img src="teams.svg" width="16" height="16" alt="Microsoft Teams" title="Microsoft Teams">
+            <div>
+              <p><strong>Maya Chen</strong> Customers are getting charged twice.</p>
+              <time datetime="12:24">12:24 <svg aria-hidden="true"><use href="#edit"/></svg></time>
+            </div>
+          </div>
+          <div class="turn colleague">
+            <svg role="img" aria-label="Microphone"><use href="#mic"/></svg>
+            <div>
+              <p><strong>Sam Lee</strong> I can reproduce it.</p>
+              <p>Double-clicking Pay sends two requests.</p>
+              <time datetime="12:24">12:24 <svg aria-hidden="true"><use href="#edit"/></svg></time>
+            </div>
+          </div>
+          <div class="turn me">
+            <svg role="img" aria-label="Microphone"><use href="#mic"/></svg>
+            <div>
+              <p><strong>You</strong> Let’s disable Pay after the first click.</p>
+              <time datetime="12:25">12:25 <svg aria-hidden="true"><use href="#edit"/></svg></time>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="bridge" aria-hidden="true"><svg><use href="#arrow"/></svg></div>
+      <article class="window" id="agent">
+        <h2 class="bar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>Codex <small>New conversation</small></h2>
+        <div class="reply">
+          <p class="question">Fix what we talked about over lunch.</p>
+          <p id="trace"><svg aria-hidden="true"><use href="#link"/></svg>Read 4 messages via Scriber MCP</p>
+          <p>Sam traced the duplicate charges to a double-click on <strong>Pay</strong>. I’ll make two changes.</p>
+          <ul>
+            <li>Disable Pay while the request is pending.</li>
+            <li>Test that a double-click sends just one request.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3>Choose your audio</h3>
+        <p>Use your microphone and add system audio for calls. On Windows, you can select specific apps. Get everyone’s permission, then press <b>Start</b>.</p>
+      </li>
+      <li>
+        <h3>Check who said what</h3>
+        <p>Local models turn speech into timestamped messages. Name speakers as you go or search <b>Conversations</b> to find the original quote later.</p>
+      </li>
+      <li>
+        <h3>Connect your agent</h3>
+        <p>Choose Claude Desktop or Codex in <b>Connect to MCP</b>. Ask “What changed since Monday?” and have your agent cite the conversation.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section split" id="privacy">
+    <h2>Your audio stays<br> on your computer.</h2>
+    <div class="copy">
+      <h3>Local by default</h3>
+      <p>Scriber saves transcripts on your computer and discards the audio. Delete transcripts in <b>Conversations</b> and turn voice memory on or off in <b>Settings</b>.</p>
+      <h3>Share with trusted clients</h3>
+      <p>Connected clients can read live and saved transcripts, edit speakers and save summaries. They may send text to their AI provider. New conversations are visible by default.</p>
+      <p>To exclude a conversation, find it in <b>Conversations</b> and choose <b>MCP → Hide from MCP</b>. Revoke a client’s key to stop future requests.</p>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="models">
+    <div>
+      <h2>Local models</h2>
+      <p>Download the models once from their repositories. Scriber checks each file before installation, then transcribes offline.</p>
+    </div>
+    <div>
+      <ul class="sources">
+        <li><a href="https://huggingface.co/ggerganov/whisper.cpp"><span>Whisper Large v3 Turbo<small>Speech to text · MIT</small></span><span>ggerganov ↗</span></a></li>
+        <li><a href="https://huggingface.co/joosthel/Nemotron-3-Diarization-ONNX"><span>Nemotron 3<small>Speaker diarization · OpenMDW 1.1</small></span><span>joosthel ↗</span></a></li>
+        <li><a href="https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet293-LM"><span>WeSpeaker<small>Voice recognition · CC BY 4.0</small></span><span>WeSpeaker ↗</span></a></li>
+        <li><a href="https://github.com/snakers4/silero-vad"><span>Silero VAD<small>Speech detection · MIT</small></span><span>Silero ↗</span></a></li>
+      </ul>
+      <details>
+        <summary>Acceleration and model formats</summary>
+        <p>Windows uses Q5 Whisper with optional NVIDIA CUDA acceleration. Apple Silicon uses FP16 with Metal. Nemotron uses an independent INT8 conversion. The WeSpeaker export from sherpa-onnx adds inference metadata.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="pricing">
+    <div>
+      <h2>Free to use.</h2>
+      <p>Transcribe, search your full history and connect your own agent. No Scriber account required.</p>
+      <a class="button compact" href="#download">Get Scriber free <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    <div class="copy">
+      <h3>Scriber Free</h3>
+      <p>Local transcription, speaker recognition, transcript export and MCP access are included. Your AI provider may charge for its services.</p>
+      <h3>Bring your own agent</h3>
+      <p>Ask Claude or Codex to summarize a meeting and save the summary in your conversation history. You decide which client to connect.</p>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="faq">
+    <h2>Questions</h2>
+    <div>
+      <details>
+        <summary>Can I transcribe a Teams call without a meeting bot?</summary>
+        <p>Yes. Enable your microphone for your voice and system audio for the other participants. Scriber listens on your computer without joining the call. Get everyone’s permission first.</p>
+      </details>
+      <details>
+        <summary>Can Scriber tell speakers apart on one microphone?</summary>
+        <p>Yes. Scriber uses speaker diarization to label who spoke when, even on a shared microphone. You can name a voice, reassign a message or merge duplicate speakers. Optional voice memory helps recognize named speakers across sessions.</p>
+      </details>
+      <details>
+        <summary>Does Scriber work offline?</summary>
+        <p>Yes. After you download the models, transcription, speaker recognition and conversation search work offline. A connected AI agent may need its own internet connection.</p>
+      </details>
+      <details>
+        <summary>What is MCP?</summary>
+        <p>The Model Context Protocol lets an AI client use tools on your computer. Scriber’s local MCP server lets a connected agent search transcripts, read a time range and correct speaker labels.</p>
+      </details>
+      <details>
+        <summary>How do I connect Claude Desktop or Codex?</summary>
+        <p>Open Connect to MCP in Scriber and select your client. Restart the client and approve Scriber if prompted. Keep Scriber running while you use the connection. For other clients, choose manual setup and copy the Streamable HTTP URL and bearer key.</p>
+      </details>
+      <details>
+        <summary>Which languages can I transcribe?</summary>
+        <p>Whisper Large v3 Turbo detects multiple languages, including English and Swedish. Add language hints and names in Settings. Accuracy depends on the language and audio quality.</p>
+      </details>
+      <details>
+        <summary>Do I need an AI agent?</summary>
+        <p>No. You can search conversations, correct speakers and export transcripts directly in Scriber.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section" id="download" aria-labelledby="download-title">
+    <img src="mark.svg" width="62" height="62" alt="">
+    <h2 id="download-title">Get Scriber</h2>
+    <div class="downloads">
+      <a class="button" href="https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.pkg" download><svg aria-hidden="true"><use href="#down"/></svg>Mac <span>Apple Silicon · PKG</span></a>
+      <a class="button" href="https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.msi" download><svg aria-hidden="true"><use href="#down"/></svg>Windows <span>x64 · MSI</span></a>
+    </div>
+    <details id="install">
+      <summary>How to install</summary>
+      <ol>
+        <li>Open the installer and follow the prompts. These preview installers are not publisher-signed. macOS may block the package and Windows may show a security warning.</li>
+        <li>Scriber opens <b>Models</b> on first launch. Choose <b>Install</b> to download Whisper and the speaker models together. Language hints are optional.</li>
+        <li>When setup finishes, choose your sources in <b>Transcribe</b>. Get everyone’s permission, press <b>Start</b> and allow audio access when prompted.</li>
+      </ol>
+      <p>Apple Silicon support is experimental and requires macOS 14 or later.</p>
+      <p>We count download clicks by platform. The counter stores no user IDs or conversation data.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="brand" href="#top">Scriber</a>
+  <a href="#privacy">Privacy</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

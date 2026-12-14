@@ -1,0 +1,25 @@
+# Scriber
+
+> Scriber is a free desktop app for local meeting transcription, speaker diarization and a searchable transcript archive. Its local Model Context Protocol (MCP) server connects Claude Desktop, Codex and other AI clients to conversations.
+
+Scriber captures a shared microphone, system audio or a selected app such as Microsoft Teams without joining the call. Get everyone’s permission before starting. After initial model download, Whisper Large v3 Turbo, Nemotron 3 Diarization, WeSpeaker and Silero VAD run offline. English and Swedish are among the supported languages.
+
+The app processes audio in memory and saves timestamped text locally. Speaker labels can be corrected or merged. Recognizing named speakers across sessions is optional. No Scriber account is required. AI providers may charge for their services.
+
+## Desktop setup
+
+- [Windows x64 and experimental Apple Silicon downloads](https://vgrenfors.github.io/scriber-releases/#download)
+- [Installation, macOS 14+ requirement and model setup](https://vgrenfors.github.io/scriber-releases/#install)
+- [Audio sources and speaker labels](https://vgrenfors.github.io/scriber-releases/#how)
+- [Model sources, formats and acceleration](https://vgrenfors.github.io/scriber-releases/#models)
+- [Free transcription and MCP features](https://vgrenfors.github.io/scriber-releases/#pricing)
+
+## Using transcripts with an agent
+
+Open Connect to MCP in Scriber and choose Claude Desktop or Codex. Other clients can use Streamable HTTP with a per-client bearer key. Keep Scriber running. Connected clients can read live and saved conversations by default, edit speakers and save summaries. They may send text to their AI provider. In the Conversations sidebar, open a conversation and choose MCP → Hide from MCP to exclude it from future requests.
+
+The local server supports `search_recordings` for text, speakers and apps, `get_live_transcript` for the current conversation and `get_transcript_between` for a time range across conversations. Agents can use `get_recording` to check a source and `save_summary` to store a user-requested summary in the local archive.
+
+- [Example conversation and Codex response](https://vgrenfors.github.io/scriber-releases/#preview)
+- [MCP setup, offline use and supported languages](https://vgrenfors.github.io/scriber-releases/#faq)
+- [Local storage, client access and revocation](https://vgrenfors.github.io/scriber-releases/#privacy)
