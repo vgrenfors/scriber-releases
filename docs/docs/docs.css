@@ -1,16 +1,8 @@
 html { scroll-padding-top: 106px }
-body { --copy: #c1c1c8 }
 button, input { font: inherit; color: inherit; cursor: pointer }
 button { background: none; border: 0 }
-.skip { z-index: 4 }
-.mast {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: #000;
-  border-bottom: 1px solid var(--line);
-}
-.mast header { min-height: 74px; gap: 18px; padding-block: 0; flex-wrap: nowrap }
+.mast { position: sticky; top: 0; z-index: 2 }
+.mast header { gap: 18px; padding-block: 0; flex-wrap: nowrap }
 .doc-title { font-weight: 580; letter-spacing: -.025em; font-size: 19px; margin-right: auto }
 .doc-title::before { content: "/"; color: #585860; margin-right: 17px; font-weight: 400 }
 .home { color: var(--copy); font-size: 14px; padding: 10px 6px }
@@ -34,61 +26,32 @@ button { background: none; border: 0 }
 #topics strong:first-child { margin-top: 0 }
 #topics a { padding: 8px 12px; line-height: 1.4; border-radius: 7px; color: var(--muted); transition: none }
 #topics a:hover { color: white; background: #111 }
-#topics [aria-current] { color: var(--blue); background: #121721; font-weight: 550 }
+#topics [aria-current] { color: var(--blue); background: var(--blue-surface); font-weight: 550 }
 #topics [aria-current]:hover { color: #ddecff }
 #contents { display: none }
 main { min-width: 0; font-size: 17px; color: var(--copy); line-height: 1.65 }
 main section + section { margin-top: 54px; border-top: 1px solid var(--line); padding-top: 44px }
 main section + section { scroll-margin-top: -36px }
 h1, h2, h3, summary, dt { color: var(--text) }
-h1 { font-size: clamp(38px, 4.7vw, 57px); line-height: 1.08; letter-spacing: -.025em; font-weight: 600 }
-h2 { font-size: clamp(27px, 3.4vw, 34px); font-weight: 570; letter-spacing: -.025em; line-height: 1.18 }
-h3, .walkthrough h2 { font-size: 21px; font-weight: 590; line-height: 1.35; letter-spacing: -.018em }
+h1 { font-size: clamp(38px, 4.7vw, 57px) }
+h2 { font-size: clamp(27px, 3.4vw, 34px) }
 h3 { margin-top: 27px }
 p { text-wrap: pretty; margin-top: 12px }
 main .eyebrow { font-size: 14px; font-weight: 560; color: var(--blue); margin: 0 0 14px }
-.lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.5; margin-top: 17px; color: var(--copy) }
+.lead { margin-top: 17px }
 .fine, small { color: var(--muted); font-size: 14px; line-height: 1.6 }
-main b, dt { color: var(--text); font-weight: 560 }
-main a { color: var(--blue); text-underline-offset: .18em; text-decoration: underline; text-decoration-color: #506782 }
-main a:hover { color: white; text-decoration-color: currentColor }
+dt { font-weight: 560 }
 main ul, main ol { padding-left: 1.4em; margin-top: 16px }
 li + li { margin-top: 10px }
-li::marker { color: var(--blue); font-weight: 550 }
-.walkthrough { list-style: none; padding: 0; counter-reset: step; margin-top: 34px }
-.walkthrough li { position: relative; counter-increment: step; padding-left: 48px; margin-top: 30px }
-.walkthrough li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: -2px;
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  color: #cae0ff;
-  background: #121721;
-  border: 1px solid #293852;
-  border-radius: 50%;
-  font-size: 14px;
-  font-weight: 600;
-}
 .walkthrough p, h3 + p { margin-top: 7px }
-.walkthrough li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  inset-block: 40px -20px;
-  border-left: 1px solid var(--line);
-}
 .note { border-left: 2px solid #83acf0; margin: 24px 0; padding: 1px 0 2px 18px }
 .note h3 { margin: 0; font-size: 17px }
 .note p { font-size: 16px }
 main details { margin-top: 12px }
-main summary { font-size: 17px; gap: 10px }
+main summary { gap: 10px }
 main summary::after { margin-left: auto }
 #troubleshooting details + details { margin: 0 }
-.preview { color: var(--blue); padding: 2px 7px; background: #121721; border-radius: 5px; font-size: 13px }
+.preview { color: var(--blue); padding: 2px 7px; background: var(--blue-surface); border-radius: 5px; font-size: 13px }
 .tasks { margin: 24px 0 }
 .tasks dt { margin-top: 17px }
 dd { margin: 3px 0 0 }
@@ -98,17 +61,17 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
 .keys dt { font-weight: 450; color: var(--copy); font-size: 16px }
 .keys dd { margin: 0; font-size: 14px }
 .keys kbd { display: inline-block; min-width: 28px; text-align: center }
-.prompt { background: #101012; padding: 17px 19px; border-radius: 12px; border: 1px solid var(--line); display: flex; gap: 18px; align-items: start; margin-top: 12px }
-.prompt p { font-size: 16px; margin: 0; color: #eee; line-height: 1.55 }
+.prompt { padding: 17px 19px; display: flex; gap: 18px; align-items: start; margin-top: 12px }
+.prompt p { font-size: 16px; margin: 0; line-height: 1.55 }
 .prompt button { color: var(--blue); padding: 5px; margin: -4px; font-size: 14px; white-space: nowrap }
 .prompt button:hover { color: white }
-.example { min-width: 0; background: #0c0c0d; margin: 26px 0 0; padding: 19px 22px 18px; border-radius: 15px; border: 1px solid #313136 }
+.example { margin: 26px 0 0; padding: 19px 22px 18px }
 .example legend { font-weight: 550; color: #eee; font-size: 14px; padding: 0 7px }
 .presets { display: flex; flex-wrap: wrap; gap: 7px }
 .presets label { cursor: pointer; border: 1px solid #38383d; padding: 8px 13px; font-size: 15px; border-radius: 8px; position: relative; color: var(--copy) }
 .presets input { position: absolute; width: 1px; height: 1px; opacity: 0 }
-.presets label:has(:checked) { background: #182035; border-color: #5571ac; color: #c8dfff }
-.presets label:has(:focus-visible) { outline: 2px solid var(--mint); outline-offset: 3px }
+.presets label:has(:checked) { background: var(--blue-active); border-color: var(--blue-active-border); color: var(--blue-light) }
+.presets label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px }
 .presets label:hover { border-color: var(--blue) }
 .readout, .readout > div { display: flex; align-items: center; flex-wrap: wrap }
 .readout { gap: 12px 28px; padding-block: 20px; margin-bottom: 15px; border-bottom: 1px solid var(--line) }
@@ -131,7 +94,7 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
   html { scroll-padding-top: 137px }
   .mast header { min-height: 64px }
   .layout { grid-template-columns: 1fr; max-width: 710px; padding-top: 12px }
-  .topics { top: 64px; z-index: 1; background: #000; max-height: calc(100dvh - 76px); margin-bottom: 30px; border-bottom: 1px solid var(--line) }
+  .topics { top: 64px; z-index: 1; background: var(--canvas); max-height: calc(100dvh - 76px); margin-bottom: 30px; border-bottom: 1px solid var(--line) }
   .topics:has(#contents[hidden]) { position: static; max-height: none }
   #contents:not([hidden]) { display: flex; width: 100%; color: var(--copy); align-items: center; justify-content: space-between; padding: 8px 0 15px; font-size: 15px }
   #contents span { line-height: 1; font-size: 21px }
@@ -153,9 +116,6 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
   .doc-title::before { margin-right: 9px }
   main { font-size: 16px }
   h1 { font-size: clamp(30px, 8.7vw, 40px) }
-  .walkthrough li { padding-left: 39px }
-  .walkthrough li::before { width: 25px; height: 25px; top: 0 }
-  .walkthrough li:not(:last-child)::after { left: 13px; top: 35px }
   .example { padding: 14px }
   .presets { display: grid; grid-template-columns: repeat(3, 1fr) }
   .presets label { font-size: 14px; line-height: 1.3; padding: 8px 4px; display: grid; place-items: center; text-align: center; text-wrap: balance }
@@ -166,7 +126,4 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
 }
 @media (max-width: 365px) {
   .presets { grid-template-columns: 1fr }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
 }
