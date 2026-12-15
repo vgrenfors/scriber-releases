@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scriber documentation | Transcribe calls and connect Claude or Codex</title>
+  <meta name="description" content="Set up Scriber on Windows or Mac, transcribe your microphone and app audio, correct speakers, search conversations and connect an AI agent over local MCP.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://vgrenfors.github.io/scriber-releases/docs/">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="icon" href="../mark.svg">
+  <link rel="preload" href="../DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=46c6a14e896293a5">
+  <link rel="stylesheet" href="../docs/docs.css?v=493edf245fbf9d34">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Scriber">
+  <meta property="og:title" content="How to use Scriber">
+  <meta property="og:description" content="Go from your first local transcript to a conversation your AI agent can search.">
+  <meta property="og:url" content="https://vgrenfors.github.io/scriber-releases/docs/">
+  <meta property="og:image" content="https://vgrenfors.github.io/scriber-releases/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to use Scriber",
+    "url": "https://vgrenfors.github.io/scriber-releases/docs/",
+    "inLanguage": "en",
+    "about": { "@id": "https://vgrenfors.github.io/scriber-releases/#app" },
+    "isPartOf": { "@id": "https://vgrenfors.github.io/scriber-releases/#website" },
+    "author": { "@type": "Organization", "name": "Scriber" },
+    "proficiencyLevel": "Beginner"
+  }
+  </script>
+  <script defer src="../docs/docs.js?v=6271c3475f22d4ce"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mast">
+  <header class="wrap">
+    <a class="brand" href="../" aria-label="Scriber home"><img src="../mark.svg" width="44" height="44" alt="Scriber"></a>
+    <a class="doc-title" href="#top">Documentation</a>
+    <a class="home" href="../">Scriber home</a>
+    <a class="button compact" href="../#download">Download <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+  </header>
+</div>
+
+<div class="wrap layout">
+  <aside class="topics">
+    <button id="contents" hidden type="button" aria-expanded="false" aria-controls="topics">On this page <span aria-hidden="true">⌄</span></button>
+    <nav id="topics" aria-label="On this page">
+      <strong>Get started</strong>
+      <a href="#install" aria-current="location">Your first transcript</a>
+      <a href="#audio">Audio sources</a>
+      <a href="#models">Models &amp; languages</a>
+      <strong>Work with transcripts</strong>
+      <a href="#speakers">Correct speakers</a>
+      <a href="#conversations">Find, resume &amp; export</a>
+      <a href="#mcp">Connect an AI agent</a>
+      <a href="#privacy">Privacy &amp; storage</a>
+      <strong>Reference</strong>
+      <a href="#shortcuts">Keyboard shortcuts</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <section id="install" aria-labelledby="first">
+      <p class="eyebrow">Getting started</p>
+      <h1 id="first">Your first transcript</h1>
+      <p class="lead">Start with a short conversation. Scriber turns speech into searchable text on your computer and discards the audio.</p>
+      <ol class="walkthrough">
+        <li>
+          <h2>Install Scriber</h2>
+          <p><a href="../#download">Download the installer</a> for Windows x64 or an Apple Silicon Mac running macOS 14 or later. Open the file and follow the prompts. The installer includes the runtime.</p>
+          <p class="fine">Mac support is experimental. Preview installers are unsigned, so your operating system may warn you or block installation.</p>
+        </li>
+        <li>
+          <h2>Download the models</h2>
+          <p>On first launch, open <b>Models</b> and choose <b>Install</b>. Keep Scriber open while it downloads and checks the files. Once setup finishes, you can transcribe offline.</p>
+        </li>
+        <li>
+          <h2>Try a sentence</h2>
+          <p>In <b>New chat</b>, choose <b>In-person conversation</b>. Get everyone’s permission, press <b>Start</b> and allow microphone access if prompted. Wait until Scriber is listening, then say “Let’s meet on Thursday at ten.”</p>
+          <p>When the sentence appears, press <b>Stop</b>. Wait for saving to finish, then open the sidebar and search for <b>Thursday</b> to find it again.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="audio">
+      <h2>Choose your audio sources</h2>
+      <p>Your microphone picks up people in the room. System audio captures what plays through your computer, including the other side of a call.</p>
+      <fieldset class="example">
+        <legend>Try a setup</legend>
+        <div class="presets">
+          <label><input type="radio" name="source" value="meeting" checked>Online meeting</label>
+          <label><input type="radio" name="source" value="room">In person</label>
+          <label><input type="radio" name="source" value="video">Video or podcast</label>
+        </div>
+        <div class="readout">
+          <div class="mic">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+            Microphone <span class="on">On</span><span class="off">Off</span>
+          </div>
+          <div class="system">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+            System audio <span class="on">On</span><span class="off">Off</span>
+          </div>
+        </div>
+        <div class="explanation" aria-live="polite">
+          <p class="meeting">Capture your voice and the people on the call. Use headphones to keep their voices out of your microphone.</p>
+          <p class="room">Use one microphone for everyone in the room. Scriber can give each voice its own speaker label.</p>
+          <p class="video">Transcribe the audio playing on your computer without picking up the room. Choose the playback app before you start.</p>
+        </div>
+        <small>Preview only. This page never accesses your audio.</small>
+      </fieldset>
+      <h3>Limit capture to a call or app</h3>
+      <p>Before you start, turn on <b>System audio</b> and open <b>All apps</b> in the bottom bar. Select the app playing the sound. For a call in a browser, choose the browser. The filter applies to the app, so other tabs can be included.</p>
+      <p>On Windows, play some sound if the app hasn’t appeared yet. On Mac, select an app explicitly to see its name in the transcript. To reset the filter, open the app selector and choose <b>All apps</b>.</p>
+    </section>
+
+    <section id="models">
+      <h2>Models and languages</h2>
+      <p>Whisper transcribes speech. Nemotron detects changes of speaker, WeSpeaker matches voices and Silero skips silence. The standard installation downloads them together. You can inspect each <a href="../#models">model source and license</a>.</p>
+      <h3>Help Scriber follow a multilingual conversation</h3>
+      <p>Open <b>Settings → Transcription</b>. For a meeting mostly in Swedish with a few English phrases, set <b>Main spoken language</b> to <b>Swedish</b> and add <b>English</b> under <b>Additional languages</b>.</p>
+      <p>If there’s no main language, choose <b>Auto-detect</b>. Add <b>Language hints</b> to help with short replies. Under <b>Custom vocabulary</b>, separate names and terms with commas. Changes apply when you next start transcribing.</p>
+      <details id="model-browser">
+        <summary>Choosing a model in the new browser <span class="preview">Preview</span></summary>
+        <p>These controls are in the next interface. If your Models page only shows <b>Install</b>, use the standard setup above.</p>
+        <p>Choose the suggested model for a balance of processing speed and accuracy. The recommendation considers memory, CPU, graphics hardware and disk space. Open the included downloads to see what the installation adds.</p>
+        <p>To compare options, choose <b>Browse all models</b>. Filter by task and inspect a model’s size, dependencies and license. Stop transcription before making changes. Select <b>Install</b> to download another option, then <b>Use model</b> to switch. Installing another model keeps your existing choice.</p>
+        <p>For a lighter setup, try Whisper Small or Base. Turbo is a good starting point on a capable GPU or Apple Silicon Mac. Nemotron INT8 uses less memory than FP32. Keep its base package installed for either option.</p>
+        <p>In this interface you can also choose a microphone under <b>Settings → Transcription → Microphone</b> and change <b>Quality</b>. Start with <b>Balanced</b>. Try <b>Efficiency</b> if words fall behind, or <b>Maximum</b> if your computer has processing time to spare.</p>
+      </details>
+    </section>
+
+    <section id="speakers">
+      <h2>Correct a speaker</h2>
+      <p>Click a speaker’s name or <b>+ Assign speaker</b> in a live or saved conversation. Choose the correction based on how much of the transcript should change.</p>
+      <dl class="tasks">
+        <dt>A voice has no name</dt>
+        <dd>Enter a name and choose <b>Assign</b>. To rename a speaker, edit the name and choose <b>Save</b>. The change applies throughout this conversation.</dd>
+        <dt>One message belongs to someone else</dt>
+        <dd>Choose <b>Change speaker for this message</b> and pick the right person. The other messages keep their speaker.</dd>
+        <dt>Two labels belong to one person</dt>
+        <dd>Choose <b>Match to an existing speaker</b> or <b>Merge duplicate speakers</b>. Pick the person to keep, review the change and confirm with <b>Merge speakers</b>.</dd>
+      </dl>
+      <p>For recognition in future conversations, enable <b>Settings → Privacy &amp; storage → Remember named speakers</b>. Check names before attributing a quote, especially if people spoke at the same time.</p>
+      <details>
+        <summary>Fix a transcription error <span class="preview">Preview</span></summary>
+        <p>In the upcoming interface, open the speaker menu and choose <b>Edit transcript</b>. Correct the text and choose <b>Save</b>. To help with a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
+        <p>Check the hint under the term. Temporary terms apply to all chats until Scriber quits. Persistent terms are saved in unencrypted settings outside the archive.</p>
+      </details>
+    </section>
+
+    <section id="conversations">
+      <h2>Find, resume and export</h2>
+      <p>Open the sidebar and search by title, phrase, speaker or app. Use the filter icon next to search to narrow the results. Click the conversation title to rename it.</p>
+      <ul>
+        <li><b>Find a quote.</b> Search inside the conversation with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Press Enter to move to the next match.</li>
+        <li><b>Continue an earlier conversation.</b> Stop the current session, open a saved conversation and press <b>Resume</b>. Use <b>New chat</b> to keep the next conversation separate.</li>
+        <li><b>Copy a transcript.</b> Open a saved conversation and choose <b>… → Copy transcript</b>. For excerpts, choose <b>Select quotes</b>, select messages, then choose <b>Preview → Copy with sources</b>.</li>
+      </ul>
+      <p>If another screen is open while you’re transcribing, choose <b>Back to live</b> to return to the active chat. Scroll to the bottom to follow new messages automatically.</p>
+      <p>To remove a saved conversation, open <b>… → Delete conversation</b> and confirm. Deletion can’t be undone.</p>
+    </section>
+
+    <section id="mcp">
+      <h2>Connect Claude or Codex</h2>
+      <p>Scriber’s local Model Context Protocol (MCP) server lets an AI client look up conversations. Transcription works independently of this connection.</p>
+      <div class="note">
+        <h3>Before you connect</h3>
+        <p>New conversations are visible by default. A connected client can read live and saved transcripts, edit speakers and save summaries. It may send text to its AI provider. <a href="#privacy">Hide sensitive conversations</a> before granting access.</p>
+      </div>
+      <ol>
+        <li>Open the sidebar and choose <b>Connect to MCP</b>.</li>
+        <li>Choose <b>Claude Desktop</b> or <b>Codex</b> and follow the prompts.</li>
+        <li>Restart the client and approve Scriber if prompted. Keep Scriber running.</li>
+        <li>In the client, ask it to list your recent Scriber conversations. A running server alone doesn’t confirm that the client is connected.</li>
+      </ol>
+      <h3>Try a request in your agent</h3>
+      <div class="prompt"><p>Use Scriber to find what we agreed between 8 and 9 this morning. List each decision, who made it and the timestamp. Flag any gaps in the transcript.</p></div>
+      <div class="prompt"><p>Find my latest conversation about duplicate charges. Turn the agreed fix into a checklist and quote the message behind each step.</p></div>
+      <details id="manual-mcp">
+        <summary>Set up another MCP client</summary>
+        <p>Choose <b>Connect to MCP → Other clients</b>. Use <b>Copy URL</b> and select Streamable HTTP in the client. Choose <b>Create bearer key → Copy key</b> before leaving the screen. Paste it into the client’s bearer token field. Keep it out of prompts and shared files.</p>
+        <p>Use a separate key for each client. Open <b>Keys &amp; activity → Activity</b> to review requests. To disconnect a client, select its key and choose <b>Revoke → Revoke key</b>.</p>
+      </details>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy and storage</h2>
+      <h3>Hide a conversation from agents</h3>
+      <p>Open the saved conversation and choose <b>MCP → Hide from MCP</b>. You can still find it in Scriber. To restore access, choose <b>Hidden → Show in MCP</b>. Hiding a chat or revoking a key prevents future requests. It cannot recall text a client already retrieved.</p>
+      <h3>Protect the local archive</h3>
+      <p>Stop transcription and open <b>Settings → Privacy &amp; storage → Archive encryption</b>. Choose <b>Encrypt…</b>, review the key information and confirm with <b>Encrypt database</b>.</p>
+      <p>The key is tied to your account on this device. You need that key to restore the encrypted archive. Encryption leaves earlier copies, exported text and access by authorized clients unchanged.</p>
+      <h3>Decide what runs in the background</h3>
+      <p>Under <b>Settings → Startup &amp; background</b>, MCP can stay available when the window closes. This is on by default where the system tray is available. The following recording options are off by default.</p>
+      <ul>
+        <li><b>Auto-start transcription</b> uses your selected sources at sign-in and on wake.</li>
+        <li><b>Keep transcribing in the background</b> lets an active conversation continue when you close the window.</li>
+      </ul>
+      <p>Choose <b>Quit Scriber</b> from the tray or menu bar to exit completely.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <p>Use <kbd>Ctrl</kbd> on Windows or <kbd>⌘</kbd> on Mac with the key shown.</p>
+      <dl class="keys">
+        <div><dt>Return to Transcribe</dt><dd><kbd>1</kbd></dd></div>
+        <div><dt>Show or hide the sidebar</dt><dd><kbd>2</kbd></dd></div>
+        <div><dt>Open Models</dt><dd><kbd>3</kbd></dd></div>
+        <div><dt>Open Settings</dt><dd><kbd>4</kbd> or <kbd>,</kbd></dd></div>
+        <div><dt>Search a conversation</dt><dd><kbd>F</kbd></dd></div>
+      </dl>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <details id="no-speech">
+        <summary>I see no transcript</summary>
+        <p>Check that model setup finished. Try speaking with <b>Microphone</b> on and watch its level indicator. Check microphone permissions and your system’s default input. For call audio, turn on <b>System audio</b> and try <b>All apps</b>. On Mac, grant the requested system audio permission.</p>
+      </details>
+      <details id="slow">
+        <summary>Words appear later and later</summary>
+        <p>Close other heavy workloads. On a compatible Windows PC, check that NVIDIA acceleration is installed in <b>Models</b>. A <b>No CUDA</b> indicator means transcription is using the CPU. If your version has a model browser, try a smaller model.</p>
+      </details>
+      <details id="download-error">
+        <summary>A model download stopped</summary>
+        <p>Check your connection and free disk space, then choose <b>Retry</b> or <b>Install</b>. Scriber verifies each file. If a certificate check keeps failing on a managed device, ask your administrator to check the network’s certificates.</p>
+      </details>
+      <details id="agent-error">
+        <summary>My agent can’t see a conversation</summary>
+        <p>Check that Scriber is running and the conversation is visible to MCP. Restart your client after setup. In <b>Connect to MCP → Keys &amp; activity</b>, check for requests from the client. A revoked key needs to be replaced.</p>
+      </details>
+      <details>
+        <summary>My screen looks different</summary>
+        <p>This guide covers Scriber 2.0.33. Check <b>Settings → App updates → Check for updates</b>. Features marked Preview describe the upcoming interface, including the <a href="#model-browser">new model browser</a>.</p>
+      </details>
+    </section>
+  </main>
+</div>
+<footer class="wrap">
+  <a class="brand" href="../">Scriber</a>
+  <a href="../#download">Download</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

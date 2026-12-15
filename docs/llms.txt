@@ -8,6 +8,10 @@ The app processes audio in memory and saves timestamped text locally. Speaker la
 
 ## Desktop setup
 
+- [Scriber documentation and first transcript](https://vgrenfors.github.io/scriber-releases/docs/)
+- [Microphone, system audio and app selection](https://vgrenfors.github.io/scriber-releases/docs/#audio)
+- [Assign, correct and merge speakers](https://vgrenfors.github.io/scriber-releases/docs/#speakers)
+- [Search, resume and export conversations](https://vgrenfors.github.io/scriber-releases/docs/#conversations)
 - [Windows x64 and experimental Apple Silicon downloads](https://vgrenfors.github.io/scriber-releases/#download)
 - [Installation, macOS 14+ requirement and model setup](https://vgrenfors.github.io/scriber-releases/#install)
 - [Audio sources and speaker labels](https://vgrenfors.github.io/scriber-releases/#how)
@@ -21,5 +25,8 @@ Open Connect to MCP in Scriber and choose Claude Desktop or Codex. Other clients
 The local server supports `search_recordings` for text, speakers and apps, `get_live_transcript` for the current conversation and `get_transcript_between` for a time range across conversations. Agents can use `get_recording` to check a source and `save_summary` to store a user-requested summary in the local archive.
 
 - [Example conversation and Codex response](https://vgrenfors.github.io/scriber-releases/#preview)
+- [Connect Claude Desktop, Codex or a manual MCP client](https://vgrenfors.github.io/scriber-releases/docs/#mcp)
+- [Exclude transcripts, encrypt the archive and control background access](https://vgrenfors.github.io/scriber-releases/docs/#privacy)
+- [Troubleshooting audio and MCP](https://vgrenfors.github.io/scriber-releases/docs/#troubleshooting)
 - [MCP setup, offline use and supported languages](https://vgrenfors.github.io/scriber-releases/#faq)
 - [Local storage, client access and revocation](https://vgrenfors.github.io/scriber-releases/#privacy)
