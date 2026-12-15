@@ -160,7 +160,7 @@ h1 {
 #pricing .button { margin-top: 25px }
 
 .sources { padding: 0; list-style: none }
-.sources li, details { border-bottom: 1px solid var(--line) }
+.sources li, details:not(:last-child) { border-bottom: 1px solid var(--line) }
 .sources a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; padding: 16px 0; font-size: 18px }
 .sources li:first-child a { padding-top: 0 }
 .sources small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px }
@@ -180,7 +180,7 @@ summary::-webkit-details-marker { display: none }
 summary::after { content: "+"; color: var(--muted); font-size: 22px; line-height: 1 }
 summary:hover, summary:hover::after { color: var(--mint) }
 details[open] summary::after { content: "−" }
-details[open] { padding-bottom: 20px }
+details[open]:not(:last-child) { padding-bottom: 20px }
 #faq details:first-child summary { padding-top: 4px }
 
 #download { text-align: center }
