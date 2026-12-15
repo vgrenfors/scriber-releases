@@ -51,7 +51,6 @@ main details { margin-top: 12px }
 main summary { gap: 10px }
 main summary::after { margin-left: auto }
 #troubleshooting details + details { margin: 0 }
-.preview { color: var(--blue); padding: 2px 7px; background: var(--blue-surface); border-radius: 5px; font-size: 13px }
 .tasks { margin: 24px 0 }
 .tasks dt { margin-top: 17px }
 dd { margin: 3px 0 0 }

@@ -12,7 +12,7 @@
   <link rel="icon" href="../mark.svg">
   <link rel="preload" href="../DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../style.css?v=9b74c939e20156ef">
-  <link rel="stylesheet" href="../docs/docs.css?v=b2fcac275ffb5179">
+  <link rel="stylesheet" href="../docs/docs.css?v=49d49a9c5d336417">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Scriber">
   <meta property="og:title" content="How to use Scriber">
@@ -78,7 +78,7 @@
         </li>
         <li>
           <h2>Download the models</h2>
-          <p>On first launch, open <b>Models</b> and choose <b>Install</b>. Keep Scriber open while it downloads and checks the files. Once setup finishes, you can transcribe offline.</p>
+          <p>On first launch, open <b>Models</b>. Review the recommendation for your device and choose <b>Install</b>. Keep Scriber open while it downloads and checks the files. Once setup finishes, you can transcribe offline.</p>
         </li>
         <li>
           <h2>Try a sentence</h2>
@@ -115,6 +115,8 @@
         </div>
         <small>Preview only. This page never accesses your audio.</small>
       </fieldset>
+      <h3>Choose a microphone</h3>
+      <p>Open <b>Settings → Transcription → Microphone</b>. Choose <b>System default</b> to follow your computer’s input setting or select a specific device. Scriber remembers your choice for the next recording.</p>
       <h3>Limit capture to a call or app</h3>
       <p>Before you start, turn on <b>System audio</b> and open <b>All apps</b> in the bottom bar. Select the app playing the sound. For a call in a browser, choose the browser. The filter applies to the app, so other tabs can be included.</p>
       <p>On Windows, play some sound if the app hasn’t appeared yet. On Mac, select an app explicitly to see its name in the transcript. To reset the filter, open the app selector and choose <b>All apps</b>.</p>
@@ -127,12 +129,11 @@
       <p>Open <b>Settings → Transcription</b>. For a meeting mostly in Swedish with a few English phrases, set <b>Main spoken language</b> to <b>Swedish</b> and add <b>English</b> under <b>Additional languages</b>.</p>
       <p>If there’s no main language, choose <b>Auto-detect</b>. Add <b>Language hints</b> to help with short replies. Under <b>Custom vocabulary</b>, separate names and terms with commas. Changes apply when you next start transcribing.</p>
       <details id="model-browser">
-        <summary>Choosing a model in the new browser <span class="preview">Preview</span></summary>
-        <p>These controls are in the next interface. If your Models page only shows <b>Install</b>, use the standard setup above.</p>
+        <summary>Compare and switch models</summary>
         <p>Choose the suggested model for a balance of processing speed and accuracy. The recommendation considers memory, CPU, graphics hardware and disk space. Open the included downloads to see what the installation adds.</p>
         <p>To compare options, choose <b>Browse all models</b>. Filter by task and inspect a model’s size, dependencies and license. Stop transcription before making changes. Select <b>Install</b> to download another option, then <b>Use model</b> to switch. Installing another model keeps your existing choice.</p>
         <p>For a lighter setup, try Whisper Small or Base. Turbo is a good starting point on a capable GPU or Apple Silicon Mac. Nemotron INT8 uses less memory than FP32. Keep its base package installed for either option.</p>
-        <p>In this interface you can also choose a microphone under <b>Settings → Transcription → Microphone</b> and change <b>Quality</b>. Start with <b>Balanced</b>. Try <b>Efficiency</b> if words fall behind, or <b>Maximum</b> if your computer has processing time to spare.</p>
+        <p>Under <b>Settings → Transcription → Quality</b>, start with <b>Balanced</b>. Try <b>Efficiency</b> if words fall behind, or <b>Maximum</b> if your computer has processing time to spare.</p>
       </details>
     </section>
 
@@ -149,8 +150,8 @@
       </dl>
       <p>For recognition in future conversations, enable <b>Settings → Privacy &amp; storage → Remember named speakers</b>. Check names before attributing a quote, especially if people spoke at the same time.</p>
       <details>
-        <summary>Fix a transcription error <span class="preview">Preview</span></summary>
-        <p>In the upcoming interface, open the speaker menu and choose <b>Edit transcript</b>. Correct the text and choose <b>Save</b>. To help with a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
+        <summary>Fix a transcription error</summary>
+        <p>Click the speaker’s name and choose <b>Edit transcript</b>. Correct the text and choose <b>Save</b>. To help Scriber recognize a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
         <p>Check the hint under the term. Temporary terms apply to all chats until Scriber quits. Persistent terms are saved in unencrypted settings outside the archive.</p>
       </details>
     </section>
@@ -222,11 +223,11 @@
       <h2>Troubleshooting</h2>
       <details id="no-speech">
         <summary>I see no transcript</summary>
-        <p>Check that model setup finished. Try speaking with <b>Microphone</b> on and watch its level indicator. Check microphone permissions and your system’s default input. For call audio, turn on <b>System audio</b> and try <b>All apps</b>. On Mac, grant the requested system audio permission.</p>
+        <p>Check that model setup finished. Turn on <b>Mic</b> and watch its level indicator as you speak. Check microphone permissions and the device selected in <b>Settings → Transcription → Microphone</b>. For call audio, turn on <b>System audio</b> and try <b>All apps</b>. On Mac, grant the requested system audio permission.</p>
       </details>
       <details id="slow">
         <summary>Words appear later and later</summary>
-        <p>Close other heavy workloads. On a compatible Windows PC, check that NVIDIA acceleration is installed in <b>Models</b>. A <b>No CUDA</b> indicator means transcription is using the CPU. If your version has a model browser, try a smaller model.</p>
+        <p>Close other heavy workloads. On a compatible Windows PC, check that NVIDIA acceleration is installed in <b>Models</b>. A <b>No CUDA</b> indicator means transcription is using the CPU. If speech still falls behind, <a href="#model-browser">try a smaller model</a>.</p>
       </details>
       <details id="download-error">
         <summary>A model download stopped</summary>
@@ -238,7 +239,7 @@
       </details>
       <details>
         <summary>My screen looks different</summary>
-        <p>This guide covers Scriber 2.0.33. Check <b>Settings → App updates → Check for updates</b>. Features marked Preview describe the upcoming interface, including the <a href="#model-browser">new model browser</a>.</p>
+        <p>The model browser, microphone selector and transcript editor are available from Scriber 2.0.35. If you don’t see them, open <b>Settings → App updates → Check for updates</b>.</p>
       </details>
     </section>
   </main>

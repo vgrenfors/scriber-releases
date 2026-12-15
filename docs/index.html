@@ -193,18 +193,20 @@
   <section class="wrap section split" id="models">
     <div>
       <h2>Local models</h2>
-      <p>Download the models once from their repositories. Scriber checks each file before installation, then transcribes offline.</p>
+      <p>Scriber recommends a setup for your computer. Install it or <a class="guide-link" href="docs/#model-browser">compare models</a>. Scriber checks each download and transcribes offline.</p>
     </div>
     <div>
       <ul class="sources">
-        <li><a href="https://huggingface.co/ggerganov/whisper.cpp"><span>Whisper Large v3 Turbo<small>Speech to text · MIT</small></span><span>ggerganov ↗</span></a></li>
+        <li><a href="https://huggingface.co/ggerganov/whisper.cpp"><span>Whisper<small>Speech to text · MIT</small></span><span>ggerganov ↗</span></a></li>
         <li><a href="https://huggingface.co/joosthel/Nemotron-3-Diarization-ONNX"><span>Nemotron 3<small>Speaker diarization · OpenMDW 1.1</small></span><span>joosthel ↗</span></a></li>
         <li><a href="https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet293-LM"><span>WeSpeaker<small>Voice recognition · CC BY 4.0</small></span><span>WeSpeaker ↗</span></a></li>
         <li><a href="https://github.com/snakers4/silero-vad"><span>Silero VAD<small>Speech detection · MIT</small></span><span>Silero ↗</span></a></li>
       </ul>
       <details>
         <summary>Acceleration and model formats</summary>
-        <p>Windows uses Q5 Whisper with optional NVIDIA CUDA acceleration. Apple Silicon uses FP16 with Metal. Nemotron uses an independent INT8 conversion. The WeSpeaker export from sherpa-onnx adds inference metadata.</p>
+        <p>Choose from Whisper Tiny, Base, Small, Medium, Large v3 and Large v3 Turbo.</p>
+        <p>Whisper uses Q5 by default on Windows. With NVIDIA CUDA, you can install Turbo FP16 and select Maximum quality. On Apple Silicon, Turbo uses FP16 with Metal and the other Whisper models use Q5.</p>
+        <p>Nemotron uses an independent ONNX conversion. Choose INT8 to save memory or FP32 for full precision. The WeSpeaker export from sherpa-onnx adds inference metadata.</p>
       </details>
     </div>
   </section>

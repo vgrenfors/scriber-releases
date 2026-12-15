@@ -2,7 +2,7 @@
 
 > Scriber is a free desktop app for local meeting transcription, speaker diarization and a searchable transcript archive. Its local Model Context Protocol (MCP) server connects Claude Desktop, Codex and other AI clients to conversations.
 
-Scriber captures a shared microphone, system audio or a selected app such as Microsoft Teams without joining the call. Get everyone’s permission before starting. After initial model download, Whisper Large v3 Turbo, Nemotron 3 Diarization, WeSpeaker and Silero VAD run offline. English and Swedish are among the supported languages.
+Scriber captures a shared microphone, system audio or a selected app such as Microsoft Teams without joining the call. Get everyone’s permission before starting. Scriber recommends a Whisper model based on the device. Available models include Tiny, Base, Small, Medium, Large v3 and Large v3 Turbo. After installation, Whisper, Nemotron 3 Diarization, WeSpeaker and Silero VAD run offline. English and Swedish are among the supported languages.
 
 The app processes audio in memory and saves timestamped text locally. Speaker labels can be corrected or merged. Recognizing named speakers across sessions is optional. No Scriber account is required. AI providers may charge for their services.
 
@@ -10,6 +10,7 @@ The app processes audio in memory and saves timestamped text locally. Speaker la
 
 - [Scriber documentation and first transcript](https://vgrenfors.github.io/scriber-releases/docs/)
 - [Microphone, system audio and app selection](https://vgrenfors.github.io/scriber-releases/docs/#audio)
+- [Compare models and adjust transcription quality](https://vgrenfors.github.io/scriber-releases/docs/#model-browser)
 - [Assign, correct and merge speakers](https://vgrenfors.github.io/scriber-releases/docs/#speakers)
 - [Search, resume and export conversations](https://vgrenfors.github.io/scriber-releases/docs/#conversations)
 - [Windows x64 and experimental Apple Silicon downloads](https://vgrenfors.github.io/scriber-releases/#download)
