@@ -72,7 +72,7 @@
         },
         "downloadUrl": [
           "https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.msi",
-          "https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.pkg"
+          "https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.dmg"
         ]
       }
     ]
@@ -81,7 +81,7 @@
   <script defer src="downloads.js?v=bb2cf7b87e538472"></script>
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=17993e6aae7506b0">
+  <link rel="stylesheet" href="style.css?v=96563490979b0cb6">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -306,17 +306,19 @@
     <img src="mark.svg" width="62" height="62" alt="">
     <h2 id="download-title">Get Scriber</h2>
     <div class="downloads">
-      <a class="button" href="https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.pkg" download><svg aria-hidden="true"><use href="#down"/></svg>Mac <span>Apple Silicon · PKG</span></a>
+      <a class="button" href="https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.dmg" download><svg aria-hidden="true"><use href="#down"/></svg>Mac <span>Apple Silicon · DMG</span></a>
       <a class="button" href="https://github.com/vgrenfors/scriber-releases/releases/latest/download/Scriber.msi" download><svg aria-hidden="true"><use href="#down"/></svg>Windows <span>x64 · MSI</span></a>
     </div>
     <details id="install">
       <summary>How to install</summary>
-      <ol>
-        <li>Open the installer and follow the prompts. These preview installers are not publisher-signed. macOS may block the package and Windows may show a security warning.</li>
-        <li>Scriber opens <b>Models</b> on first launch. Choose <b>Install</b> to download Whisper and the speaker models together. Language hints are optional.</li>
-        <li>When setup finishes, choose your sources in <b>New chat</b>. Get everyone’s permission, press <b>Start</b> and allow audio access when prompted.</li>
-      </ol>
-      <p>Apple Silicon support is experimental and requires macOS 14 or later.</p>
+      <dl>
+        <dt>Mac</dt>
+        <dd>Open Scriber.dmg and drag <b>Scriber</b> to <b>Applications</b>. Open Scriber from the Applications folder.</dd>
+        <dt>Windows</dt>
+        <dd>Open Scriber.msi and follow the prompts.</dd>
+      </dl>
+      <p>Mac support is experimental and requires macOS 14 or later. These preview builds are unsigned, so your system may warn you or block the app.</p>
+      <p>On first launch, choose <b>Install</b> in <b>Models</b>. When the download finishes, choose your sources in <b>New chat</b>, get everyone’s permission and press <b>Start</b>.</p>
       <p><a class="guide-link" href="docs/#install">Read the setup guide →</a></p>
       <p>We count download clicks by platform. The counter stores no user IDs or conversation data.</p>
     </details>

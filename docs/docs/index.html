@@ -11,7 +11,7 @@
   <link rel="describedby" href="../llms.txt" type="text/plain">
   <link rel="icon" href="../mark.svg">
   <link rel="preload" href="../DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=17993e6aae7506b0">
+  <link rel="stylesheet" href="../style.css?v=96563490979b0cb6">
   <link rel="stylesheet" href="../docs/docs.css?v=68ceb24136381542">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Scriber">
@@ -87,8 +87,10 @@
       <ol class="walkthrough">
         <li>
           <h2>Install Scriber</h2>
-          <p><a href="../#download">Download the installer</a> for Windows x64 or an Apple Silicon Mac running macOS 14 or later. Open the file and follow the prompts. The installer includes the runtime.</p>
-          <p class="fine">Mac support is experimental. Preview installers are unsigned, so your operating system may warn you or block installation.</p>
+          <p><a href="../#download">Download Scriber</a> for your computer. The runtime is included.</p>
+          <p>On an <b>Apple Silicon Mac</b> running macOS 14 or later, open <b>Scriber.dmg</b>. Drag the Scriber icon onto the <b>Applications</b> folder. Once copying finishes, eject the disk image and open Scriber from Applications.</p>
+          <p>On <b>Windows x64</b>, open <b>Scriber.msi</b> and follow the prompts.</p>
+          <p class="fine">Mac support is experimental. These preview builds are unsigned, so your operating system may warn you or block the app.</p>
         </li>
         <li>
           <h2>Download the models</h2>
@@ -172,19 +174,19 @@
 
     <section id="speakers">
       <h2>Correct a speaker</h2>
-      <p>Click a speaker’s name or numbered label, such as <b>Speaker 1</b>, in a live or saved conversation. Choose the correction based on how much of the transcript should change.</p>
+      <p>Click a name or numbered label, such as <b>Speaker 1</b>, in a live or saved conversation. Use <b>All messages</b> for that speaker’s entire part in the conversation, or <b>This message</b> for a single correction.</p>
       <dl class="tasks">
         <dt>A voice has no name</dt>
-        <dd>Enter a name and choose <b>Assign</b>. To rename a speaker, edit the name and choose <b>Save</b>. The change applies throughout this conversation.</dd>
+        <dd>Under <b>All messages</b>, enter a name and click <b>Assign</b>. To change a name, edit it and click <b>Rename</b>.</dd>
         <dt>One message belongs to someone else</dt>
-        <dd>Choose <b>Change speaker for this message</b> and pick the right person. The other messages keep their speaker.</dd>
+        <dd>Choose <b>This message</b>. If several paragraphs are grouped together, use the arrows to select the right one. Pick a speaker from the list or type a new name and click <b>Assign</b>.</dd>
         <dt>Two labels belong to one person</dt>
-        <dd>Choose <b>Match to an existing speaker</b> or <b>Merge duplicate speakers</b>. Pick the person to keep, review the change and confirm with <b>Merge speakers</b>.</dd>
+        <dd>Under <b>All messages</b>, select the other speaker from <b>Merge with</b>. Check the message counts, choose which speaker to keep and click <b>Merge speakers</b>. New messages from both voices will use that speaker in this conversation.</dd>
       </dl>
       <p>For recognition in future conversations, enable <b>Settings → Privacy &amp; storage → Remember named speakers</b>. Check names before attributing a quote, especially if people spoke at the same time.</p>
       <details id="edit-text">
         <summary>Fix a transcription error</summary>
-        <p>Click the speaker’s name and choose <b>Edit transcript</b>. Correct the text and choose <b>Save</b>. To help Scriber recognize a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
+        <p>Click the speaker’s name and then the pencil icon (<b>Edit transcript</b>). Correct the text and choose <b>Save</b>. To help Scriber recognize a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
         <p>Check the hint under the term. Temporary terms apply to all chats until Scriber quits. Persistent terms are saved in unencrypted settings outside the archive.</p>
       </details>
     </section>
