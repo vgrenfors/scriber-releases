@@ -164,7 +164,13 @@
         <li>To fill in another field, keep holding the keys. Wait for your words to appear, click the next field and continue when you see <b>Listening</b>. Scriber skips any words still being processed when you switch fields.</li>
         <li>Release the keys to finish. Stay in the last field until the final words appear.</li>
       </ol>
-      <p>Keep Scriber running and try the same shortcut in a draft email. On Mac, allow Scriber under <b>System Settings → Privacy &amp; Security → Accessibility</b> to type in other apps.</p>
+      <p>Keep Scriber running and try the same shortcut in a draft email. On Mac, the practice field uses the microphone. Typing in another app also requires permission to control that app.</p>
+      <details id="mac-dictation-access">
+        <summary>Dictation works in Scriber but macOS blocks typing in another app</summary>
+        <p>In <b>System Settings → Privacy &amp; Security</b>, check Scriber under <b>Accessibility</b> or <b>System &amp; App Protection Override</b>. If macOS lists individual apps, allow the app you want to dictate into. Click a normal text field in that app and try the shortcut again.</p>
+        <p>If Scriber is already enabled, use <b>Show in Finder</b> on the Dictation page after the warning to locate the running copy. Quit Scriber from the menu bar, remove the old Scriber entry from the permission list and add the current app from Applications. Open that copy and try again.</p>
+        <p>To check a specific editor, try a blank note in Notes. Password fields and fields that do not support direct text insertion are excluded.</p>
+      </details>
       <details id="dictation-help">
         <summary>Dictation isn’t working</summary>
         <p>Check <b>Settings → Dictation → Dictate in other apps</b>. The shortcut is off by default. Install Whisper and Silero VAD in <b>Models</b>. Dictation uses your <a href="#microphone">selected microphone</a> even when <b>Mic</b> is off for chats.</p>
