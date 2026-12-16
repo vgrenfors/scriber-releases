@@ -13,11 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify both installers before publishing
+      - name: Verify the installers and Mac update package
         run: |
           cat incoming/msi.part-* > Scriber.msi
           cat incoming/pkg.part-* > Scriber.pkg
-          cp incoming/windows-x64.txt incoming/mac-arm64.txt .
+          cat incoming/dmg.part-* > Scriber.dmg
+          cp incoming/{windows-x64,mac-arm64,mac-arm64-dmg}.txt .
           node verify.mjs "${GITHUB_REF_NAME#incoming-}"
       - name: Publish from the permanent branch and prune older releases
         env:
@@ -29,8 +30,8 @@ jobs:
           previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')
           if [[ -n "$previous" && "$(printf '%s\n' "$previous" "$tag" | sort -V | tail -1)" != "$tag" ]]; then exit 1; fi
           gh release create "$tag" --target master --title "Scriber $version" --latest \
-            --notes "Windows x64 · Scriber.msi | Apple Silicon · Scriber.pkg. The text files contain signed update information." \
-            Scriber.msi Scriber.pkg windows-x64.txt mac-arm64.txt
+            --notes "Windows x64 · Scriber.msi | Apple Silicon · Open Scriber.dmg and drag Scriber to Applications. Scriber.pkg is for in-app updates. The text files contain signed checksums." \
+            Scriber.msi Scriber.dmg Scriber.pkg windows-x64.txt mac-arm64.txt mac-arm64-dmg.txt
           gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName' |
             grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -Vr | tail -n +3 |
             while read -r old; do gh release delete "$old" --cleanup-tag --yes; done

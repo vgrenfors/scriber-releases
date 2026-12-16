@@ -9,7 +9,7 @@ const key = createPublicKey({
   format: 'der', type: 'spki'
 })
 
-for (const [platform, ext] of [['windows-x64','msi'], ['mac-arm64','pkg']]) {
+for (const [platform, ext] of [['windows-x64','msi'], ['mac-arm64','pkg'], ['mac-arm64-dmg','dmg']]) {
   const hash = createHash('sha256')
   for await (const chunk of createReadStream('Scriber.' + ext)) hash.update(chunk)
   const payload = platform + ' ' + version + ' ' + hash.digest('hex')
