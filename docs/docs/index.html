@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scriber documentation | Transcribe calls and connect Claude or Codex</title>
-  <meta name="description" content="Set up Scriber on Windows or Mac, transcribe your microphone and app audio, correct speakers, search conversations and connect an AI agent over local MCP.">
+  <meta name="description" content="Transcribe calls locally on Windows or Mac. Learn how to dictate into other apps, find speakers, bookmark quotes and connect Claude or Codex via MCP.">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://vgrenfors.github.io/scriber-releases/docs/">
   <link rel="describedby" href="../llms.txt" type="text/plain">
   <link rel="icon" href="../mark.svg">
   <link rel="preload" href="../DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=9b74c939e20156ef">
-  <link rel="stylesheet" href="../docs/docs.css?v=49d49a9c5d336417">
+  <link rel="stylesheet" href="../style.css?v=17993e6aae7506b0">
+  <link rel="stylesheet" href="../docs/docs.css?v=68ceb24136381542">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Scriber">
   <meta property="og:title" content="How to use Scriber">
@@ -33,7 +33,7 @@
     "proficiencyLevel": "Beginner"
   }
   </script>
-  <script defer src="../docs/docs.js?v=6271c3475f22d4ce"></script>
+  <script defer src="../docs/docs.js?v=1f07028904d937e6"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,18 +50,32 @@
   <aside class="topics">
     <button id="contents" hidden type="button" aria-expanded="false" aria-controls="topics">On this page <span aria-hidden="true">⌄</span></button>
     <nav id="topics" aria-label="On this page">
-      <strong>Get started</strong>
-      <a href="#install" aria-current="location">Your first transcript</a>
-      <a href="#audio">Audio sources</a>
-      <a href="#models">Models &amp; languages</a>
-      <strong>Work with transcripts</strong>
-      <a href="#speakers">Correct speakers</a>
-      <a href="#conversations">Find, resume &amp; export</a>
-      <a href="#mcp">Connect an AI agent</a>
-      <a href="#privacy">Privacy &amp; storage</a>
-      <strong>Reference</strong>
-      <a href="#shortcuts">Keyboard shortcuts</a>
-      <a href="#troubleshooting">Troubleshooting</a>
+      <div class="guide-search" role="search" aria-label="Documentation" hidden>
+        <div class="search-field">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="docs-search" aria-label="Search documentation" placeholder="Search docs" aria-keyshortcuts="/" aria-controls="topic-results" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="button" aria-label="Clear search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div id="search-status" role="status"></div>
+      </div>
+      <div id="topic-list">
+        <strong>Get started</strong>
+        <a href="#install" aria-current="location">Your first transcript</a>
+        <a href="#audio">Audio sources</a>
+        <a href="#models">Models &amp; languages</a>
+        <a href="#dictation">Dictation</a>
+        <strong>Work with transcripts</strong>
+        <a href="#speakers">Correct speakers</a>
+        <a href="#conversations">Find, resume &amp; export</a>
+        <a href="#timeline">Timeline &amp; people</a>
+        <a href="#mcp">Connect an AI agent</a>
+        <a href="#privacy">Privacy &amp; storage</a>
+        <strong>Reference</strong>
+        <a href="#shortcuts">Keyboard shortcuts</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </div>
+      <div id="topic-results" hidden></div>
     </nav>
   </aside>
 
@@ -86,6 +100,7 @@
           <p>When the sentence appears, press <b>Stop</b>. Wait for saving to finish, then open the sidebar and search for <b>Thursday</b> to find it again.</p>
         </li>
       </ol>
+      <p>Want to write directly into another app? Try <a href="#dictation">Dictation</a>. To revisit a saved conversation, open <a href="#timeline">Timeline &amp; people</a>.</p>
     </section>
 
     <section id="audio">
@@ -115,9 +130,9 @@
         </div>
         <small>Preview only. This page never accesses your audio.</small>
       </fieldset>
-      <h3>Choose a microphone</h3>
+      <h3 id="microphone">Choose a microphone</h3>
       <p>Open <b>Settings → Transcription → Microphone</b>. Choose <b>System default</b> to follow your computer’s input setting or select a specific device. Scriber remembers your choice for the next recording.</p>
-      <h3>Limit capture to a call or app</h3>
+      <h3 id="app-audio">Limit capture to a call or app</h3>
       <p>Before you start, turn on <b>System audio</b> and open <b>All apps</b> in the bottom bar. Select the app playing the sound. For a call in a browser, choose the browser. The filter applies to the app, so other tabs can be included.</p>
       <p>On Windows, play some sound if the app hasn’t appeared yet. On Mac, select an app explicitly to see its name in the transcript. To reset the filter, open the app selector and choose <b>All apps</b>.</p>
     </section>
@@ -125,8 +140,9 @@
     <section id="models">
       <h2>Models and languages</h2>
       <p>Whisper transcribes speech. Nemotron detects changes of speaker, WeSpeaker matches voices and Silero skips silence. The standard installation downloads them together. You can inspect each <a href="../#models">model source and license</a>.</p>
-      <h3>Help Scriber follow a multilingual conversation</h3>
+      <h3 id="languages">Help Scriber follow a multilingual conversation</h3>
       <p>Open <b>Settings → Transcription</b>. For a meeting mostly in Swedish with a few English phrases, set <b>Main spoken language</b> to <b>Swedish</b> and add <b>English</b> under <b>Additional languages</b>.</p>
+      <p>For interviews in Swedish, try <b>KB-Whisper Large</b> in Models. It needs more memory than Turbo. For frequent language switches, use a multilingual Whisper model.</p>
       <p>If there’s no main language, choose <b>Auto-detect</b>. Add <b>Language hints</b> to help with short replies. Under <b>Custom vocabulary</b>, separate names and terms with commas. Changes apply when you next start transcribing.</p>
       <details id="model-browser">
         <summary>Compare and switch models</summary>
@@ -134,6 +150,23 @@
         <p>To compare options, choose <b>Browse all models</b>. Filter by task and inspect a model’s size, dependencies and license. Stop transcription before making changes. Select <b>Install</b> to download another option, then <b>Use model</b> to switch. Installing another model keeps your existing choice.</p>
         <p>For a lighter setup, try Whisper Small or Base. Turbo is a good starting point on a capable GPU or Apple Silicon Mac. Nemotron INT8 uses less memory than FP32. Keep its base package installed for either option.</p>
         <p>Under <b>Settings → Transcription → Quality</b>, start with <b>Balanced</b>. Try <b>Efficiency</b> if words fall behind, or <b>Maximum</b> if your computer has processing time to spare.</p>
+      </details>
+    </section>
+
+    <section id="dictation">
+      <h2>Dictate into other apps</h2>
+      <p>Write an email or a note with your voice. Scriber types at your cursor and keeps dictated text out of your conversations and MCP. The app you type into can still save the text.</p>
+      <ol>
+        <li>Stop any active transcription. Open <b>Dictation</b> from <b>New chat</b> or the sidebar and choose <b>Enable dictation</b>. Click the field under <b>Try it here</b>. It clears when you leave the page.</li>
+        <li>Hold <kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd> on Windows or <kbd>Control</kbd> + <kbd>Option</kbd> on Mac. Allow microphone access if prompted. Wait for <b>Listening</b>, then say “Let’s meet on Thursday at ten.”</li>
+        <li>To fill in another field, keep holding the keys. Wait for your words to appear, click the next field and continue when you see <b>Listening</b>. Scriber skips any words still being processed when you switch fields.</li>
+        <li>Release the keys to finish. Stay in the last field until the final words appear.</li>
+      </ol>
+      <p>Keep Scriber running and try the same shortcut in a draft email. On Mac, allow Scriber under <b>System Settings → Privacy &amp; Security → Accessibility</b> to type in other apps.</p>
+      <details id="dictation-help">
+        <summary>Dictation isn’t working</summary>
+        <p>Check <b>Settings → Dictation → Dictate in other apps</b>. The shortcut is off by default. Install Whisper and Silero VAD in <b>Models</b>. Dictation uses your <a href="#microphone">selected microphone</a> even when <b>Mic</b> is off for chats.</p>
+        <p>If you see <b>Select a field</b>, click an editable field within five seconds to continue. Password fields and some custom editors are unsupported. After five minutes of continuous dictation, release the keys and hold them again to start a new phrase.</p>
       </details>
     </section>
 
@@ -149,7 +182,7 @@
         <dd>Choose <b>Match to an existing speaker</b> or <b>Merge duplicate speakers</b>. Pick the person to keep, review the change and confirm with <b>Merge speakers</b>.</dd>
       </dl>
       <p>For recognition in future conversations, enable <b>Settings → Privacy &amp; storage → Remember named speakers</b>. Check names before attributing a quote, especially if people spoke at the same time.</p>
-      <details>
+      <details id="edit-text">
         <summary>Fix a transcription error</summary>
         <p>Click the speaker’s name and choose <b>Edit transcript</b>. Correct the text and choose <b>Save</b>. To help Scriber recognize a name or term, select it in the editor and choose <b>Remember</b> before saving.</p>
         <p>Check the hint under the term. Temporary terms apply to all chats until Scriber quits. Persistent terms are saved in unencrypted settings outside the archive.</p>
@@ -168,6 +201,19 @@
       <p>To remove a saved conversation, open <b>… → Delete conversation</b> and confirm. Deletion can’t be undone.</p>
     </section>
 
+    <section id="timeline">
+      <h2>Timeline &amp; people</h2>
+      <p>Open <b>Timeline &amp; people</b> in the sidebar or press <kbd>Ctrl</kbd> + <kbd>6</kbd> on Windows or <kbd>⌘</kbd> + <kbd>6</kbd> on Mac. Choose a conversation in any tab to open its transcript.</p>
+      <h3 id="day">Review a day</h3>
+      <p>In <b>Timeline</b>, click the date to see days with conversations. Use the arrows to move one day at a time or choose <b>Today</b>. The bar shows conversation spans in local time, including pauses. The list marks recording gaps of a minute or more. The <b>≈</b> symbol indicates an approximate start time.</p>
+      <h3 id="people">Find a speaker across conversations</h3>
+      <p>Choose <b>People</b>, search for a name and select it to see that speaker’s conversations, excerpts and talk time when available. Click an excerpt to jump to the message in context. If someone is missing, <a href="#speakers">assign a speaker name</a> in the transcript first.</p>
+      <p class="fine">Scriber groups saved names regardless of capitalization. Use distinct names for people who share a first name. Talk time may be partial when some messages lack timing data.</p>
+      <h3 id="bookmarks">Bookmark a message</h3>
+      <p>Click the speaker’s name beside a message and choose the bookmark icon. Click it again to remove the bookmark. In Transcribe, <kbd>Ctrl</kbd> + <kbd>B</kbd> or <kbd>⌘</kbd> + <kbd>B</kbd> toggles the current message.</p>
+      <p>Open <b>Bookmarks</b> and search by phrase, chat title or speaker. Select a quote to jump to the original message. The back arrow returns to your results. You can also <a href="#agent-tools">ask a connected agent</a> to review your bookmarks.</p>
+    </section>
+
     <section id="mcp">
       <h2>Connect Claude or Codex</h2>
       <p>Scriber’s local Model Context Protocol (MCP) server lets an AI client look up conversations. Transcription works independently of this connection.</p>
@@ -181,9 +227,10 @@
         <li>Restart the client and approve Scriber if prompted. Keep Scriber running.</li>
         <li>In the client, ask it to list your recent Scriber conversations. A running server alone doesn’t confirm that the client is connected.</li>
       </ol>
-      <h3>Try a request in your agent</h3>
+      <h3 id="agent-tools">Try a request in your agent</h3>
       <div class="prompt"><p>Use Scriber to find what we agreed between 8 and 9 this morning. List each decision, who made it and the timestamp. Flag any gaps in the transcript.</p></div>
-      <div class="prompt"><p>Find my latest conversation about duplicate charges. Turn the agreed fix into a checklist and quote the message behind each step.</p></div>
+      <div class="prompt"><p>Review my Scriber bookmarks. List the commitments I marked, with the speaker, date and original quote for each one.</p></div>
+      <p class="fine">Agents can use <code>list_bookmarks</code> for marked messages and <code>get_speaker_history</code> for a speaker’s exact saved name, ignoring capitalization. Both exclude <a href="#hide-chat">hidden conversations</a>.</p>
       <details id="manual-mcp">
         <summary>Set up another MCP client</summary>
         <p>Choose <b>Connect to MCP → Other clients</b>. Use <b>Copy URL</b> and select Streamable HTTP in the client. Choose <b>Create bearer key → Copy key</b> before leaving the screen. Paste it into the client’s bearer token field. Keep it out of prompts and shared files.</p>
@@ -193,12 +240,12 @@
 
     <section id="privacy">
       <h2>Privacy and storage</h2>
-      <h3>Hide a conversation from agents</h3>
+      <h3 id="hide-chat">Hide a conversation from agents</h3>
       <p>Open the saved conversation and choose <b>MCP → Hide from MCP</b>. You can still find it in Scriber. To restore access, choose <b>Hidden → Show in MCP</b>. Hiding a chat or revoking a key prevents future requests. It cannot recall text a client already retrieved.</p>
-      <h3>Protect the local archive</h3>
+      <h3 id="encryption">Protect the local archive</h3>
       <p>Stop transcription and open <b>Settings → Privacy &amp; storage → Archive encryption</b>. Choose <b>Encrypt…</b>, review the key information and confirm with <b>Encrypt database</b>.</p>
       <p>The key is tied to your account on this device. You need that key to restore the encrypted archive. Encryption leaves earlier copies, exported text and access by authorized clients unchanged.</p>
-      <h3>Decide what runs in the background</h3>
+      <h3 id="background">Decide what runs in the background</h3>
       <p>Under <b>Settings → Startup &amp; background</b>, MCP can stay available when the window closes. This is on by default where the system tray is available. The following recording options are off by default.</p>
       <ul>
         <li><b>Auto-start transcription</b> uses your selected sources at sign-in and on wake.</li>
@@ -215,6 +262,9 @@
         <div><dt>Show or hide the sidebar</dt><dd><kbd>2</kbd></dd></div>
         <div><dt>Open Models</dt><dd><kbd>3</kbd></dd></div>
         <div><dt>Open Settings</dt><dd><kbd>4</kbd> or <kbd>,</kbd></dd></div>
+        <div><dt>Open <a href="#dictation">Dictation</a></dt><dd><kbd>5</kbd></dd></div>
+        <div><dt>Open <a href="#timeline">Timeline &amp; people</a></dt><dd><kbd>6</kbd></dd></div>
+        <div><dt>Toggle a <a href="#bookmarks">bookmark</a> in Transcribe</dt><dd><kbd>B</kbd></dd></div>
         <div><dt>Search a conversation</dt><dd><kbd>F</kbd></dd></div>
       </dl>
     </section>
@@ -237,9 +287,9 @@
         <summary>My agent can’t see a conversation</summary>
         <p>Check that Scriber is running and the conversation is visible to MCP. Restart your client after setup. In <b>Connect to MCP → Keys &amp; activity</b>, check for requests from the client. A revoked key needs to be replaced.</p>
       </details>
-      <details>
+      <details id="updates">
         <summary>My screen looks different</summary>
-        <p>The model browser, microphone selector and transcript editor are available from Scriber 2.0.35. If you don’t see them, open <b>Settings → App updates → Check for updates</b>.</p>
+        <p>Open <b>Settings → App updates → Check for updates</b>. In narrow windows, open the sidebar to see <a href="#dictation">Dictation</a>, <a href="#timeline">Timeline &amp; people</a>, Models and Settings.</p>
       </details>
     </section>
   </main>

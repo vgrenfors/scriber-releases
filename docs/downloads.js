@@ -20,3 +20,39 @@ function revealGuide() {
 }
 revealGuide()
 window.addEventListener('hashchange', revealGuide)
+
+// Keep all section links available if scripts are disabled.
+const toggle = document.getElementById('nav-toggle')
+const navigation = document.getElementById('main-nav')
+const links = [...navigation.querySelectorAll('a')]
+const sections = links.map(link => document.getElementById(link.hash.slice(1)))
+toggle.hidden = false
+function closeNavigation() {
+  toggle.setAttribute('aria-expanded', 'false')
+}
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'))
+})
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) closeNavigation()
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    closeNavigation()
+    toggle.focus()
+  }
+})
+document.addEventListener('focusin', event => {
+  if (!navigation.contains(event.target) && event.target !== toggle) closeNavigation()
+})
+function showCurrentSection() {
+  const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= 130)
+  const inDownload = document.getElementById('download').getBoundingClientRect().top < innerHeight / 2
+  for (const [i, link] of links.entries()) {
+    if (i === index && !inDownload) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll', showCurrentSection, { passive: true })
+window.addEventListener('resize', showCurrentSection)
+showCurrentSection()

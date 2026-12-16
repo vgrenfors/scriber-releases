@@ -16,19 +16,50 @@ button { background: none; border: 0 }
 }
 .topics {
   position: sticky;
-  top: 110px;
-  max-height: calc(100dvh - 130px);
+  top: 102px;
+  min-width: 0;
+  max-height: calc(100dvh - 120px);
   overflow: auto;
   scrollbar-width: thin;
+  scrollbar-color: var(--panel-border) transparent;
+  scroll-padding-top: 70px;
 }
-#topics { display: grid; gap: 2px; padding: 4px; margin: 0; font-size: 15px }
-#topics strong { font-weight: 600; margin: 24px 0 5px 12px; font-size: 13px; color: #f0f0f2 }
+#topics { display: block; padding: 0 4px 5px; margin: 0; font-size: 15px }
+#topics [hidden] { display: none }
+#topic-list, #topic-results { display: grid; gap: 2px; align-items: start; grid-auto-columns: minmax(0, 1fr) }
+#topics strong { font-weight: 600; margin: 21px 0 5px 12px; font-size: 13px; color: var(--text) }
 #topics strong:first-child { margin-top: 0 }
-#topics a { padding: 8px 12px; line-height: 1.4; border-radius: 7px; color: var(--muted); transition: none }
-#topics a:hover { color: white; background: #111 }
+#topics a { padding: 8px 12px; line-height: 1.4; border-radius: 7px; color: var(--muted); transition: none; overflow-wrap: anywhere }
+#topics a:hover, #topics a:focus-visible { color: white; background: var(--panel) }
+#topics a:focus-visible { outline-offset: -2px }
 #topics [aria-current] { color: var(--blue); background: var(--blue-surface); font-weight: 550 }
 #topics [aria-current]:hover { color: #ddecff }
 #contents { display: none }
+.guide-search { position: sticky; top: 0; background: var(--canvas); padding: 3px 1px 17px; z-index: 1 }
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px 0 11px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 9px;
+  font-size: 14px;
+}
+.search-field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-surface) }
+#docs-search { cursor: text; flex: 1; min-width: 0; height: 39px; color: var(--text); border: 0; background: transparent; padding: 0; outline: 0 }
+#docs-search::placeholder { color: var(--muted); opacity: 1 }
+#docs-search::-webkit-search-cancel-button { display: none }
+.search-field kbd { color: var(--muted); border: 1px solid var(--panel-border); font-size: 12px; padding: 0 6px }
+.search-field:has(button:not([hidden])) kbd { display: none }
+.search-field button { display: grid; place-items: center; padding: 0; border-radius: 5px; width: 30px; height: 30px; margin-inline: -5px }
+.search-field button:hover { color: var(--text); background: var(--line) }
+#search-status:not(:empty) { font-size: 13px; color: var(--muted); margin: 13px 10px -8px }
+#topic-results a { color: var(--copy); font-size: 14px; scroll-margin-block: 16px }
+#topic-results a:first-child { background: var(--blue-surface); color: var(--blue-light) }
+#topic-results:has(a:focus-visible) a:not(:focus-visible) { background: transparent; color: var(--copy) }
+#topic-results small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px }
 main { min-width: 0; font-size: 17px; color: var(--copy); line-height: 1.65 }
 main section + section { margin-top: 54px; border-top: 1px solid var(--line); padding-top: 44px }
 main section + section { scroll-margin-top: -36px }
@@ -38,6 +69,7 @@ h2 { font-size: clamp(27px, 3.4vw, 34px) }
 h3 { margin-top: 27px }
 p { text-wrap: pretty; margin-top: 12px }
 main .eyebrow { font-size: 14px; font-weight: 560; color: var(--blue); margin: 0 0 14px }
+main code { color: var(--text); font-size: .94em; overflow-wrap: anywhere }
 .lead { margin-top: 17px }
 .fine, small { color: var(--muted); font-size: 14px; line-height: 1.6 }
 dt { font-weight: 560 }
@@ -92,14 +124,18 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
 @media (max-width: 900px) {
   html { scroll-padding-top: 137px }
   .mast header { min-height: 64px }
-  .layout { grid-template-columns: 1fr; max-width: 710px; padding-top: 12px }
-  .topics { top: 64px; z-index: 1; background: var(--canvas); max-height: calc(100dvh - 76px); margin-bottom: 30px; border-bottom: 1px solid var(--line) }
+  .layout { grid-template-columns: minmax(0, 1fr); max-width: 710px; padding-top: 0 }
+  .topics { top: 65px; z-index: 1; background: var(--canvas); max-height: calc(100dvh - 76px); margin-bottom: 30px; border-bottom: 1px solid var(--line); scroll-padding-top: 128px }
   .topics:has(#contents[hidden]) { position: static; max-height: none }
-  #contents:not([hidden]) { display: flex; width: 100%; color: var(--copy); align-items: center; justify-content: space-between; padding: 8px 0 15px; font-size: 15px }
+  #contents:not([hidden]) { display: flex; width: 100%; color: var(--copy); align-items: center; justify-content: space-between; height: 52px; padding: 0; font-size: 15px; position: sticky; top: 0; z-index: 2; background: var(--canvas); outline-offset: -2px }
   #contents span { line-height: 1; font-size: 21px }
   #contents[aria-expanded="true"] span { transform: rotate(180deg) }
   #contents:not([hidden])[aria-expanded="false"] + nav { display: none }
-  #topics { grid-template-columns: 1fr 1fr; padding: 0 0 15px }
+  #topics { padding: 0 0 15px }
+  .guide-search { top: 52px; padding: 3px 3px 12px }
+  #docs-search { font-size: 16px; height: 42px }
+  .search-field kbd { display: none }
+  #topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   #topics strong { grid-column: 1 / -1; margin: 8px 12px }
   #topics a { font-size: 14px; padding: 8px 10px }
   .home { display: none }
@@ -125,4 +161,10 @@ kbd { border: 1px solid #3c3c42; border-bottom-width: 2px; border-radius: 5px; b
 }
 @media (max-width: 365px) {
   .presets { grid-template-columns: 1fr }
+  #topic-list { grid-template-columns: minmax(0, 1fr) }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  #topics strong { margin-top: 13px }
+  #topics a { padding-block: 6px }
+  .guide-search { padding-bottom: 12px }
 }

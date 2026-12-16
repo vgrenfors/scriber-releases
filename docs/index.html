@@ -59,6 +59,8 @@
           "Multilingual Whisper transcription that works offline after model setup",
           "Speaker diarization and optional recognition across conversations",
           "Searchable local transcripts with timestamps and text export",
+          "Daily conversation timeline, people search and bookmarks linked to the original message",
+          "Hold a keyboard shortcut to dictate locally into a text field in another app",
           "Local MCP access for Claude Desktop, Codex and other compatible clients"
         ],
         "isAccessibleForFree": true,
@@ -76,10 +78,10 @@
     ]
   }
   </script>
-  <script defer src="downloads.js"></script>
+  <script defer src="downloads.js?v=bb2cf7b87e538472"></script>
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9b74c939e20156ef">
+  <link rel="stylesheet" href="style.css?v=17993e6aae7506b0">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -89,13 +91,22 @@
   <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-16a3.5 3.5 0 0 1 0 6m1 4q4 1 4 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 </svg>
 
 <div class="mast">
   <header class="wrap">
     <a class="brand" href="#top" aria-label="Scriber home"><img src="mark.svg" width="44" height="44" alt="Scriber"></a>
-    <nav aria-label="Main">
+    <button id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+    <nav id="main-nav" aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
       <a href="#models">Models</a>
       <a href="#pricing">Pricing</a>
@@ -112,14 +123,16 @@
   <section class="hero wrap" aria-labelledby="headline">
     <div class="intro">
       <h1 id="headline">Give your agents the<br> missing piece. Locally.</h1>
-      <p class="lead">Scriber turns audio from your microphone and apps into local transcripts. Give Claude or Codex that context through MCP.</p>
+      <p class="lead">Scriber turns audio from your mic and apps into local transcripts. Search them with Claude or Codex through MCP.</p>
       <a class="button" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download free</a>
-      <small>Windows x64 &nbsp;·&nbsp; Mac with Apple Silicon</small>
+      <small>Windows x64 <span>·</span> Mac with Apple Silicon</small>
     </div>
 
     <div id="preview" aria-label="Example of a lunch meeting and a follow-up in Codex" role="region">
       <article class="window transcript">
-        <h2 class="bar"><img src="mark.svg" alt="Scriber" width="30" height="30"> Lunch meeting</h2>
+        <h2 class="bar"><img src="mark.svg" alt="Scriber" width="30" height="30"> Lunch meeting
+          <small><svg aria-hidden="true"><use href="#tick"/></svg> Saved</small>
+        </h2>
         <div class="chat">
           <div class="turn">
             <img src="teams.svg" width="16" height="16" alt="Microsoft Teams" title="Microsoft Teams">
@@ -140,18 +153,18 @@
             <svg role="img" aria-label="Microphone"><use href="#mic"/></svg>
             <div>
               <p><strong>You</strong> Let’s disable Pay after the first click.</p>
-              <time datetime="12:25">12:25 <svg aria-hidden="true"><use href="#edit"/></svg></time>
+              <time datetime="12:25">12:25 <svg aria-hidden="true"><use href="#edit"/></svg><svg class="saved-line" role="img" aria-label="Bookmarked"><use href="#bookmark"/></svg></time>
             </div>
           </div>
         </div>
       </article>
       <div class="bridge" aria-hidden="true"><svg><use href="#arrow"/></svg></div>
       <article class="window" id="agent">
-        <h2 class="bar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>Codex <small>New conversation</small></h2>
+        <h2 class="bar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>Codex <small>Agent response</small></h2>
         <div class="reply">
           <p class="question">Fix what we talked about over lunch.</p>
           <p id="trace"><svg aria-hidden="true"><use href="#link"/></svg>Read 4 messages via Scriber MCP</p>
-          <p>Sam traced the duplicate charges to a double-click on <strong>Pay</strong>. I’ll make two changes.</p>
+          <p>Sam confirmed that double-clicking <strong>Pay</strong> sends two requests. Here’s the fix we agreed on.</p>
           <ul>
             <li>Disable Pay while the request is pending.</li>
             <li>Test that a double-click sends just one request.</li>
@@ -166,11 +179,11 @@
     <ol class="walkthrough">
       <li>
         <h3>Choose your audio</h3>
-        <p>Use your microphone and add system audio for calls. On Windows, you can select specific apps. Get everyone’s permission, then press <b>Start</b>.</p>
+        <p>Use your mic for the room and system audio for calls. On Windows, you can pick individual apps. Get everyone’s permission before pressing <b>Start</b>.</p>
       </li>
       <li>
         <h3>Check who said what</h3>
-        <p>Local models turn speech into timestamped messages. Name speakers as you go or search <b>Conversations</b> to find the original quote later.</p>
+        <p>Follow the transcript as people speak. Click a name to correct a speaker or merge two labels for the same person.</p>
       </li>
       <li>
         <h3>Connect your agent</h3>
@@ -179,14 +192,43 @@
     </ol>
   </section>
 
+  <section class="wrap section split" id="features">
+    <div>
+      <h2>Find the moment<br> that matters.</h2>
+      <p>Start with a day, a name or a line you saved. Jump straight to the original conversation.</p>
+    </div>
+    <div class="feature-list">
+      <a href="docs/#timeline">
+        <svg aria-hidden="true"><use href="#clock"/></svg>
+        <span><b>Timeline</b>Browse your day and see the gaps between conversations.</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="docs/#people">
+        <svg aria-hidden="true"><use href="#people"/></svg>
+        <span><b>People</b>Find a speaker’s messages across meetings.</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="docs/#bookmarks">
+        <svg aria-hidden="true"><use href="#bookmark"/></svg>
+        <span><b>Bookmarks</b>Save a decision and return to the exact words later.</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="docs/#dictation">
+        <svg aria-hidden="true"><use href="#keyboard"/></svg>
+        <span><b>Dictation</b>Hold a shortcut to type with your voice in other apps. Dictation stays out of your chat history.</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
   <section class="wrap section split" id="privacy">
     <h2>Your audio stays<br> on your computer.</h2>
     <div class="copy">
       <h3>Local by default</h3>
-      <p>Scriber saves transcripts on your computer and discards the audio. Delete transcripts in <b>Conversations</b> and turn voice memory on or off in <b>Settings</b>.</p>
+      <p>Scriber saves transcripts on your computer and discards the audio. In <b>Settings</b>, you can encrypt your archive and choose whether Scriber remembers voices.</p>
       <h3>Share with trusted clients</h3>
       <p>Connected clients can read live and saved transcripts, edit speakers and save summaries. They may send text to their AI provider. New conversations are visible by default.</p>
-      <p>To exclude a conversation, find it in <b>Conversations</b> and choose <b>MCP → Hide from MCP</b>. Revoke a client’s key to stop future requests.</p>
+      <p>To keep a chat private, open it and choose <b>MCP → Hide from MCP</b>. You can <a class="guide-link" href="docs/#privacy">revoke a client’s key</a> at any time.</p>
     </div>
   </section>
 
@@ -198,6 +240,7 @@
     <div>
       <ul class="sources">
         <li><a href="https://huggingface.co/ggerganov/whisper.cpp"><span>Whisper<small>Speech to text · MIT</small></span><span>ggerganov ↗</span></a></li>
+        <li><a href="https://huggingface.co/KBLab/kb-whisper-large"><span>KB-Whisper Large<small>Swedish speech · Apache 2.0</small></span><span>KBLab ↗</span></a></li>
         <li><a href="https://huggingface.co/joosthel/Nemotron-3-Diarization-ONNX"><span>Nemotron 3<small>Speaker diarization · OpenMDW 1.1</small></span><span>joosthel ↗</span></a></li>
         <li><a href="https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet293-LM"><span>WeSpeaker<small>Voice recognition · CC BY 4.0</small></span><span>WeSpeaker ↗</span></a></li>
         <li><a href="https://github.com/snakers4/silero-vad"><span>Silero VAD<small>Speech detection · MIT</small></span><span>Silero ↗</span></a></li>
@@ -214,14 +257,14 @@
   <section class="wrap section split" id="pricing">
     <div>
       <h2>Free to use.</h2>
-      <p>Transcribe, search your full history and connect your own agent. No Scriber account required.</p>
+      <p>No Scriber account required. Download the app and choose a local model to get started.</p>
       <a class="button compact" href="#download">Get Scriber free <svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
     <div class="copy">
       <h3>Scriber Free</h3>
-      <p>Local transcription, speaker recognition, transcript export and MCP access are included. Your AI provider may charge for its services.</p>
+      <p>Transcription, dictation, speaker recognition, full history, export and MCP access are included.</p>
       <h3>Bring your own agent</h3>
-      <p>Ask Claude or Codex to summarize a meeting and save the summary in your conversation history. You decide which client to connect.</p>
+      <p>Ask Claude or Codex to summarize a meeting and save the summary in your conversation history. Your AI provider may charge for its services.</p>
     </div>
   </section>
 
@@ -271,7 +314,7 @@
       <ol>
         <li>Open the installer and follow the prompts. These preview installers are not publisher-signed. macOS may block the package and Windows may show a security warning.</li>
         <li>Scriber opens <b>Models</b> on first launch. Choose <b>Install</b> to download Whisper and the speaker models together. Language hints are optional.</li>
-        <li>When setup finishes, choose your sources in <b>Transcribe</b>. Get everyone’s permission, press <b>Start</b> and allow audio access when prompted.</li>
+        <li>When setup finishes, choose your sources in <b>New chat</b>. Get everyone’s permission, press <b>Start</b> and allow audio access when prompted.</li>
       </ol>
       <p>Apple Silicon support is experimental and requires macOS 14 or later.</p>
       <p><a class="guide-link" href="docs/#install">Read the setup guide →</a></p>
